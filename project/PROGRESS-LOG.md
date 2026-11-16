@@ -2,6 +2,11 @@
 
 Newest first. Dev site = `https://topnotchmall.co.ke/sylviasdream/` (private build copy). The live site sylviasdream.com has not been changed.
 
+## Monday 16 November 2026 (09:00-10:10 EAT): Home lost Elementor mode; 1.23.35 regression; 1.23.36
+- Home 6404 was saved at 09:08 EAT outside Elementor (edit mode lost), so front-page.php showed the theme fallback home plus the page content (two homepages). Nuracrown restored it with Edit with Elementor > Update (~10:00; signed-out check: 41 Elementor elements, one H1, sections match the original PDF).
+- 1.23.35 was installed on live by Nuracrown (not by the browser; the hosted browser runs failed). With Home back in Elementor, 1.23.35 dropped block-library there: Meet Sylvia portrait missing, Heaven on Earth banner broken (cover block). Child 1.23.36 turns that trim off by default. Zip in library releases. Rollback: 1.23.34 zip.
+- CLS (Journal 0.345, Shop 0.163 desktop): cause is web-font swap (Source Sans 3 / Cormorant Garamond) reflowing text; fix planned as 1.23.37 with metric-matched fallback fonts.
+
 ## Monday 16 November 2026 (06:00-09:15 EAT): live speed baseline; child 1.23.35 built
 - PageSpeed Insights API (keyless) still 429 (daily quota). Instead, Lighthouse 12 run in the Town sandbox (headless Chromium, lab data, default mobile throttling / desktop preset) on live, signed out. Score / FCP / LCP / TBT / CLS / weight:
   - Home: mobile 70 / 2.7 s / 7.3 s / 40 ms / 0 / 4,297 KiB; desktop 98 / 0.7 / 1.1 / 0 / 0.035 / 1,903 KiB

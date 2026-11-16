@@ -625,7 +625,10 @@ function sdc_skip_block_library_here() {
 	if ( is_admin() || ! did_action( 'wp' ) ) {
 		return false; // Query not ready yet: decide later, do not cache.
 	}
-	$skip = sdc_perf_on( 'block_css' )
+	// 1.23.36: OFF by default. Home and Heaven on Earth use cover and image
+	// blocks that need block-library (1.23.35 broke Home's Meet Sylvia photo and
+	// Heaven on Earth banner). Opt in only with the sdc_perf_feature filter.
+	$skip = (bool) apply_filters( 'sdc_perf_feature', false, 'block_css' )
 		&& is_singular( 'page' )
 		&& function_exists( 'sdc_is_elementor_page' ) && sdc_is_elementor_page( (int) get_queried_object_id() )
 		&& ! ( function_exists( 'sdc_widget_is_editor' ) && sdc_widget_is_editor() )

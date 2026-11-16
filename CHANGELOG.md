@@ -1,5 +1,8 @@
 # Changelog
 
+## Child theme 1.23.36 (16 Nov 2026) - urgent fix, built
+- Regression fix for 1.23.35: the block-library trim (perf feature `block_css`) is now OFF by default. Once Home 6404 was back in Elementor mode (16 Nov ~10:00 EAT), 1.23.35 removed block-library there, and Home's kept sections need it: Meet Sylvia portrait (core/image `sd-photo-round`) disappeared and the Heaven on Earth banner (core/cover) lost its background layout, leaving light text on a light background. Other Elementor pages never loaded block-library anyway, so the trim had no real benefit. Opt-in only via `sdc_perf_feature`. File: `inc/performance.php`.
+
 ## Child theme 1.23.35 (16 Nov 2026) - built, NOT yet installed (test install waiting for the test-site password gate)
 - Speed: on pages built with Elementor (not in the editor/preview, Customizer or wp-admin), the full Gutenberg block-library stylesheet (`wp-block-library`, about 140 KB unpacked) is dequeued, removed from other stylesheets' dependency lists and its tag dropped. On live it still loaded on Home and Heaven on Earth (bundled via a Jetpack slideshow/carousel dependency); Lighthouse showed about 99% of it unused. Other Elementor pages (Give, Contact, My Story, Invite, Podcasts, Author Support) already render without it. Non-Elementor pages unchanged. Perf feature `block_css`, filter `sdc_skip_block_library`. File: `inc/performance.php`.
 - GoFundMe: no code change. Signed-out live Heaven on Earth HTML (16 Nov) shows no visible embed.js text link; only the theme's own `sdc-gofundme-embed` script tag and the `gfm-embed` widget. 1.23.16's fix is working on live; still to confirm on test.
