@@ -1,5 +1,9 @@
 # Changelog
 
+## Child theme 1.23.35 (16 Nov 2026) - built, NOT yet installed (test install waiting for the test-site password gate)
+- Speed: on pages built with Elementor (not in the editor/preview, Customizer or wp-admin), the full Gutenberg block-library stylesheet (`wp-block-library`, about 140 KB unpacked) is dequeued, removed from other stylesheets' dependency lists and its tag dropped. On live it still loaded on Home and Heaven on Earth (bundled via a Jetpack slideshow/carousel dependency); Lighthouse showed about 99% of it unused. Other Elementor pages (Give, Contact, My Story, Invite, Podcasts, Author Support) already render without it. Non-Elementor pages unchanged. Perf feature `block_css`, filter `sdc_skip_block_library`. File: `inc/performance.php`.
+- GoFundMe: no code change. Signed-out live Heaven on Earth HTML (16 Nov) shows no visible embed.js text link; only the theme's own `sdc-gofundme-embed` script tag and the `gfm-embed` widget. 1.23.16's fix is working on live; still to confirm on test.
+
 ## Child theme 1.23.34 (14 Nov 2026) - on test and live (live 14 Nov ~03:35)
 - Speed (Moses, 14 Nov, option 2): on book pages that cannot be bought through the cart (no protected download file), the Stripe express checkout (Apple Pay / Google Pay) scripts and styles (any src under `/woocommerce-gateway-stripe/` or `js.stripe.com`) and the WooCommerce checkout helpers the Stripe plugin pulls in there (`stripe`, `wc-checkout`, `wc-country-select`, `wc-address-i18n`, `wc-custom-place-order-button`) are not loaded; matching preload hints are dropped. Books with Add to cart (today When the Word Becomes Life and Guard Your Heart Renew Your Mind), cart, checkout and all other pages are unchanged. No Stripe setting changed. Filter `sdc_product_needs_express_checkout`, perf feature `stripe_express`. File: `inc/performance.php`.
 

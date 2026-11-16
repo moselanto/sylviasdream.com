@@ -11,6 +11,7 @@
  *  - yt_facade       click-to-play YouTube facade (no YouTube scripts until clicked)
  *  - defer           defer/async a short list of non-critical third-party scripts
  *  - wc_assets       skip WooCommerce/WC Blocks CSS on pages with no shop content
+ *  - block_css       skip the full block-library CSS on Elementor-built pages (1.23.35)
  *
  * Nothing here changes saved content. Cart, checkout, My account and product
  * pages always keep every WooCommerce asset.
@@ -601,3 +602,70 @@ function sdc_trim_stripe_express_preload( $resources ) {
 }
 add_filter( 'wp_preload_resources', 'sdc_trim_stripe_express_preload', 99 );
 
+/* 1.23.35: block-library CSS on Elementor pages ------------------------ */
+
+/**
+ * Should the full Gutenberg block-library stylesheet be skipped here?
+ *
+ * Pages built in Elementor draw their kept block sections with the theme's
+ * own styles (style.css, blocks.css, elementor.css); most of them already
+ * load without block-library on live. On Home and Heaven on Earth a Jetpack
+ * slideshow/carousel dependency pulled the whole file back in (about 140 KB
+ * unpacked, Lighthouse: 99% unused). Never skipped in the Elementor editor
+ * or preview, in wp-admin, or on any page not built with Elementor.
+ * Feature key: block_css (filter sdc_perf_feature).
+ *
+ * @return bool
+ */
+function sdc_skip_block_library_here() {
+	static $skip = null;
+	if ( null !== $skip ) {
+		return $skip;
+	}
+	if ( is_admin() || ! did_action( 'wp' ) ) {
+		return false; // Query not ready yet: decide later, do not cache.
+	}
+	$skip = sdc_perf_on( 'block_css' )
+		&& is_singular( 'page' )
+		&& function_exists( 'sdc_is_elementor_page' ) && sdc_is_elementor_page( (int) get_queried_object_id() )
+		&& ! ( function_exists( 'sdc_widget_is_editor' ) && sdc_widget_is_editor() )
+		&& ! is_customize_preview();
+	$skip = (bool) apply_filters( 'sdc_skip_block_library', $skip );
+	return $skip;
+}
+
+/**
+ * Dequeue wp-block-library on Elementor pages, and drop it from the
+ * dependency list of any stylesheet that names it (the same pattern as the
+ * dashicons fix), so it is not pulled back in. Each block's own small
+ * stylesheet (for example Jetpack slideshow, swiper) stays.
+ */
+function sdc_trim_block_library() {
+	if ( ! sdc_skip_block_library_here() ) {
+		return;
+	}
+	$styles = wp_styles();
+	foreach ( $styles->registered as $handle => $reg ) {
+		if ( 'wp-block-library' !== $handle && in_array( 'wp-block-library', (array) $reg->deps, true ) ) {
+			$reg->deps = array_values( array_diff( (array) $reg->deps, array( 'wp-block-library' ) ) );
+		}
+	}
+	wp_dequeue_style( 'wp-block-library' );
+}
+add_action( 'wp_enqueue_scripts', 'sdc_trim_block_library', 1000 );
+add_action( 'wp_print_styles', 'sdc_trim_block_library', 1 );
+
+/**
+ * Belt and braces (as for dashicons): drop the printed tag itself.
+ *
+ * @param string $tag    Link tag.
+ * @param string $handle Style handle.
+ * @return string
+ */
+function sdc_drop_block_library_tag( $tag, $handle ) {
+	if ( 'wp-block-library' === $handle && sdc_skip_block_library_here() ) {
+		return '';
+	}
+	return $tag;
+}
+add_filter( 'style_loader_tag', 'sdc_drop_block_library_tag', 99, 2 );

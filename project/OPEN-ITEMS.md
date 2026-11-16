@@ -2,6 +2,11 @@
 
 ## Current list (updated 14 Nov 04:25)
 
+- [ ] Child 1.23.35 (block-library CSS off on Elementor pages): built 16 Nov; install on TEST with before/after (Home, Heaven on Earth, Give, Contact) once the test password gate is unlocked in the hosted browser; then approval for live
+- [x] Speed baseline 16 Nov via Lighthouse in sandbox (PSI API still 429): see PROGRESS-LOG 16 Nov
+- [ ] Follow-ups from 16 Nov baseline: mobile LCP 4.6-8.2 s on all pages; layout shift on Journal desktop (0.345) and Shop desktop (0.163)
+- [x] Heaven on Earth GoFundMe embed.js text link: gone on live (1.23.16 works), checked 16 Nov signed out; confirm on test
+
 - [x] Page titles/descriptions (11 pages) + social share banner: TEST and LIVE 14 Nov (live banner media 7046)
 - [x] Child 1.23.34 live 14 Nov ~03:35: One Life and Angelique load no Stripe/express/React scripts; When the Word Becomes Life and Guard Your Heart Renew Your Mind keep them, Add to cart and Apple Pay/Google Pay buttons (signed out)
 - [ ] PageSpeed (mobile + desktop) on live Home, Shop, One Life, When the Word Becomes Life, Journal: BLOCKED - keyless Google API returned 429 (daily quota) on 13 Nov and twice on 14 Nov (14:18, 18:18 EAT); no more auto-retries. Next: run pagespeed.web.dev by hand, or add a free Google Cloud API key

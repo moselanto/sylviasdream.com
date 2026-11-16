@@ -2,6 +2,19 @@
 
 Newest first. Dev site = `https://topnotchmall.co.ke/sylviasdream/` (private build copy). The live site sylviasdream.com has not been changed.
 
+## Monday 16 November 2026 (06:00-09:15 EAT): live speed baseline; child 1.23.35 built
+- PageSpeed Insights API (keyless) still 429 (daily quota). Instead, Lighthouse 12 run in the Town sandbox (headless Chromium, lab data, default mobile throttling / desktop preset) on live, signed out. Score / FCP / LCP / TBT / CLS / weight:
+  - Home: mobile 70 / 2.7 s / 7.3 s / 40 ms / 0 / 4,297 KiB; desktop 98 / 0.7 / 1.1 / 0 / 0.035 / 1,903 KiB
+  - Shop for Books: mobile 66 / 2.8 / 5.7 / 10 ms / 0 / 2,439 KiB; desktop 87 / 0.6 / 1.3 / 0 / 0.163 / 2,289 KiB
+  - /one-life/: mobile 69 / 2.6 / 8.2 / 70 ms / 0 / 1,600 KiB; desktop 97 / 0.6 / 0.9 / 0 / 0.036 / 1,618 KiB
+  - One Life book: mobile 71 / 2.6 / 7.9 / 0 / 0 / 2,684 KiB; desktop 85 / 0.7 / 2.4 / 0 / 0.025 / 3,294 KiB
+  - Journal: mobile 79 / 2.6 / 4.6 / 0 / 0 / 2,449 KiB; desktop 81 / 0.6 / 1.0 / 0 / 0.345 / 2,603 KiB
+  - When the Word Becomes Life book: mobile 31 / 3.5 / 17.9 s / 2,420 ms / 0 / 6,410 KiB; desktop 73 / 0.8 / 2.8 / 170 ms / 0.027 / 5,832 KiB (Stripe express checkout scripts, kept on cart books by decision)
+- Mobile LCP misses the 1-3 s target on every page; desktop meets it except One Life book (2.4 s, ok) and WWBL (2.8 s). Layout shift: Journal desktop 0.345 and Shop desktop 0.163 need a look.
+- Block-library audit (signed-out HTML of 30+ live pages): Elementor pages Give, Contact, My Story, Invite, Podcasts, Author Support already load no block-library; Home and Heaven on Earth still do. Child 1.23.35 built (zip in library `Sylvias Dream/releases/sylviasdream-child-1.23.35.zip`), check-theme OK, php-parser OK.
+- Heaven on Earth GoFundMe: no visible embed.js link on live (1.23.16 fix works); no code change.
+- Test install blocked: the hosted browser could not pass the test-site password gate. Waiting for Nuracrown to unlock it.
+
 ## Saturday 14 November 2026 (14:18 and 18:18 EAT): PageSpeed retries blocked
 - Google PageSpeed Insights API (no key) returned 429 "Quota exceeded ... Queries per day" for all 12 runs (Home, Shop for Books, /one-life/, Journal, One Life book, When the Word Becomes Life book; mobile and desktop), at 14:18 and again at 18:18 EAT. Same result as 13 Nov. The keyless quota is shared and exhausted; not rescheduled again.
 - No new speed scores for child 1.23.34. Options: run pagespeed.web.dev by hand and log the results, or add a free Google Cloud API key (`&key=`) to the script.

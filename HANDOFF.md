@@ -5,6 +5,9 @@ Last updated: Saturday 14 November 2026, 04:25 EAT (UTC+3). Section 0 is the cur
 ## 0. Latest status (14 Nov 2026, 04:45 EAT) - read this first
 The new site is LIVE on sylviasdream.com (WordPress.com, launched 12 Nov). Test site https://topnotchmall.co.ke/sylviasdream/ (password-gated) is the reference build and always gets changes first. Detail: `project/PROGRESS-LOG.md` (newest first), `project/OPEN-ITEMS.md` (top section "Current list"), `project/DECISIONS.md`, `CHANGELOG.md`.
 
+### 16 Nov update
+- Child **1.23.35** built (block-library CSS off on Elementor pages), not installed anywhere yet: test password gate blocked the hosted browser. Live Lighthouse baseline in PROGRESS-LOG 16 Nov. GoFundMe text link already gone on live.
+
 ### Versions now
 - Child theme **1.23.34** on test and live. Parent Base 1.0.1. Core plugin 0.4.6 (test switches on, live switches off).
 - Release zips: library `Sylvias Dream/releases/` (1.23.29-1.23.34). Build: `bash scripts/build-theme-zip.sh` (bump version in `style.css` AND `functions.php` SYLVIASDREAM_CHILD_VERSION or the build fails).
