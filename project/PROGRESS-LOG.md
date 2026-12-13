@@ -2,6 +2,12 @@
 
 Newest first. Dev site = `https://topnotchmall.co.ke/sylviasdream/` (private build copy). The live site sylviasdream.com has not been changed.
 
+## Sunday 13 December 2026: Timothy and the Little Egg in Children (live)
+- Sylvia (WhatsApp 12 Dec 17:42) added her own product for Timothy and the Little Egg but could not put it in the children's section; she asked us to do that and correct anything wrong. She also sent the cover by WhatsApp.
+- Live change (WP Admin, Moses signed in): product 7255 "Timothy and the Little Egg" (https://sylviasdream.com/product/timothy-and-the-little-egg/) assigned the **Children** category and given its existing Timothy cover (already in the Media Library) as the product image, replacing the missing-image placeholder. The WhatsApp cover file was not uploaded.
+- Checked: the book now shows next to Angelique Finds Her Light at https://sylviasdream.com/product-category/children/.
+- Unchanged: price A$7.59, Sylvia's description and purchase links. Nothing published or re-published, nothing deleted, no Stripe settings or Buy ebook links touched. Test site not changed (product exists on live only).
+
 ## Monday 16 November 2026 (09:00-10:10 EAT): Home lost Elementor mode; 1.23.35 regression; 1.23.36
 - Home 6404 was saved at 09:08 EAT outside Elementor (edit mode lost), so front-page.php showed the theme fallback home plus the page content (two homepages). Nuracrown restored it with Edit with Elementor > Update (~10:00; signed-out check: 41 Elementor elements, one H1, sections match the original PDF).
 - 1.23.35 was installed on live by Nuracrown (not by the browser; the hosted browser runs failed). With Home back in Elementor, 1.23.35 dropped block-library there: Meet Sylvia portrait missing, Heaven on Earth banner broken (cover block). Child 1.23.36 turns that trim off by default. Zip in library releases. Rollback: 1.23.34 zip.
