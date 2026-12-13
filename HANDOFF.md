@@ -8,6 +8,7 @@ The new site is LIVE on sylviasdream.com (WordPress.com, launched 12 Nov). Test 
 ### 13 Dec update
 - Core plugin **0.5.1 LIVE** (0.5.0 then 0.5.1, 13 Dec; test still 0.4.6): one connected schema graph (Book+Product per book, Sylvia Person, publisher, breadcrumbs, book lists) merged into Rank Math's graph; robots.txt welcomes AI crawlers by name; /llms.txt live. Rollback: 0.4.6 zip. Details: CHANGELOG and PROGRESS-LOG 13 Dec. Open: Grace Abounding (7091) PDF linked in its description while paid, no category.
 - 13 Dec: Timothy and the Little Egg (7255) put in Children with its cover (Sylvia's request).
+- 13 Dec 20:30: Grace Abounding (7091) LIVE in Devotionals with a protected WooCommerce download; PDF links removed from its description; old public PDF kept until the Stripe `...40r` after-payment page is known. Test site still core 0.4.6 (sign-in not completed). validator.schema.org: 0 errors / 0 warnings on book pages; Google Rich Results Test still to run.
 
 ### 16 Nov update
 - Child **1.23.35** built (block-library CSS off on Elementor pages), not installed anywhere yet: test password gate blocked the hosted browser. Live Lighthouse baseline in PROGRESS-LOG 16 Nov. GoFundMe text link already gone on live.

@@ -3,11 +3,13 @@
 ## Current list (updated 14 Nov 04:25; 13 Dec items first)
 
 - [x] 13 Dec: core 0.5.0 then 0.5.1 LIVE (book schema graph, Rank Math merge, AI crawler welcome in robots.txt, /llms.txt). Checked signed out. Not on test.
-- [ ] Grace Abounding (product 7091): no category, no short description; description links the full PDF in uploads while priced A$1.46 (free download of a paid item). Needs Moses/Sylvia decision before any change.
-- [ ] Timothy and the Little Egg (7255): short description is empty paragraphs; description repeats the cover image. Tidy with Sylvia's OK.
-- [ ] Validate a book page in Google Rich Results Test and validator.schema.org; Search Console + Bing Webmaster Tools sitemap submission.
+- [x] 13 Dec: Grace Abounding (7091) LIVE: Devotionals, protected WooCommerce download (`woocommerce_uploads/2026/11/...-az9wxs.pdf`), both PDF links removed, short description set, Add to cart beside Buy ebook. Backup in `project/backups/`.
+- [ ] Grace Abounding: find where Stripe link `...40r` sends buyers after payment; old public PDF `uploads/2026/11/Grace-Abounding-Beneath-Mountain-Falls.pdf` still opens (unlinked). Retire it only after that and with Sylvia's written OK.
+- [ ] Timothy and the Little Egg (7255): short description is empty paragraphs; description repeats the cover image. Tidy with Sylvia's OK. WhatsApp reply to Sylvia drafted 13 Dec.
+- [x] 13 Dec: validator.schema.org on Timothy and One Life: 0 errors, 0 warnings.
+- [ ] Google Rich Results Test (failed on Google's side 13 Dec, retry); Search Console + Bing Webmaster Tools sitemap submission.
 - [ ] Two plugin updates waiting in live WP Admin (13 Dec).
-- [ ] Install core 0.5.1 on TEST when the password gate is unlocked.
+- [ ] Install core 0.5.1 on TEST (13 Dec: gate unlocked by Moses, but the WordPress sign-in request was cancelled; retry with Moses entering the sign-in).
 
 - [ ] Child 1.23.35 (block-library CSS off on Elementor pages): built 16 Nov; install on TEST with before/after (Home, Heaven on Earth, Give, Contact) once the test password gate is unlocked in the hosted browser; then approval for live
 - [x] Speed baseline 16 Nov via Lighthouse in sandbox (PSI API still 429): see PROGRESS-LOG 16 Nov
