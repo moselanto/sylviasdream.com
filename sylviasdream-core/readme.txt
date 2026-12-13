@@ -2,7 +2,7 @@
 Contributors: pimofydigital
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 0.4.6
+Stable tag: 0.5.1
 License: GPLv2 or later
 
 Site functions for sylviasdream.com that must survive a theme change.
@@ -28,6 +28,14 @@ Settings: Settings > Sylvia's Dream.
 Third-party code: inc/lib/qrcode.php is a namespaced port of the MIT-licensed QR Code Generator by Kazuhiko Arase (github.com/kazuhikoarase/qrcode-generator); licence in inc/lib/qrcode-LICENSE.txt.
 
 == Changelog ==
+
+= 0.5.1 =
+* Book schema clean-up after the live check: true/false values sent as "true" (Rank Math turned them into "1"), category is the plain category name, and cover images use the original upload address without the i0.wp.com query string (Rank Math was escaping its "&" to "&amp;").
+
+= 0.5.0 =
+* Structured data rebuilt as one connected graph: Sylvia Suhr (Person, with her social profiles), Sylvia's Dream (publisher, worldwide), Heaven on Earth Ministries, and every book as Book + Product (clean title, real description, all covers, genre, children's audience and ages when stated, ebook format, Amazon listing, Spotify audiobook edition, offer with price, currency, availability and worldwide eligibility). Book pages get a breadcrumb trail; the Books and category pages get the list of books.
+* With Rank Math active the nodes are merged into Rank Math's graph: its Product node is replaced by the Book node, the WordPress user card is removed outside author archives, articles are credited to Sylvia, the home page is no longer marked as an article, and HTML entities in names are decoded.
+* AI and search discovery: robots.txt now welcomes AI search and answer engines by name (ChatGPT, Claude, Perplexity, Gemini, Apple, Bing, Meta, Amazon, DuckDuckGo, Common Crawl and others) with the same private areas closed as for every crawler, and /llms.txt serves a plain-text guide to the books, pages and latest journal entries (cached 12 hours, refreshed on any save).
 
 = 0.4.6 =
 * Settings > Sylvia's Dream: on/off switches for XML-RPC blocking, two-step sign-in and the failed sign-in limit. Off by default on WordPress.com (Jetpack, newsletter and WordPress.com sign-in), on by default elsewhere. Existing sites keep their current behaviour.

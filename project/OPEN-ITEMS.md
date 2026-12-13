@@ -1,6 +1,13 @@
 # Open items
 
-## Current list (updated 14 Nov 04:25)
+## Current list (updated 14 Nov 04:25; 13 Dec items first)
+
+- [x] 13 Dec: core 0.5.0 then 0.5.1 LIVE (book schema graph, Rank Math merge, AI crawler welcome in robots.txt, /llms.txt). Checked signed out. Not on test.
+- [ ] Grace Abounding (product 7091): no category, no short description; description links the full PDF in uploads while priced A$1.46 (free download of a paid item). Needs Moses/Sylvia decision before any change.
+- [ ] Timothy and the Little Egg (7255): short description is empty paragraphs; description repeats the cover image. Tidy with Sylvia's OK.
+- [ ] Validate a book page in Google Rich Results Test and validator.schema.org; Search Console + Bing Webmaster Tools sitemap submission.
+- [ ] Two plugin updates waiting in live WP Admin (13 Dec).
+- [ ] Install core 0.5.1 on TEST when the password gate is unlocked.
 
 - [ ] Child 1.23.35 (block-library CSS off on Elementor pages): built 16 Nov; install on TEST with before/after (Home, Heaven on Earth, Give, Contact) once the test password gate is unlocked in the hosted browser; then approval for live
 - [x] Speed baseline 16 Nov via Lighthouse in sandbox (PSI API still 429): see PROGRESS-LOG 16 Nov
